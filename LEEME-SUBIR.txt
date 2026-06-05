@@ -1,0 +1,45 @@
+╔════════════════════════════════════════════════════════════╗
+║  SONARA — CÓMO SUBIR A GITHUB SIN PERDER ARCHIVOS          ║
+╠════════════════════════════════════════════════════════════╣
+
+EL PROBLEMA QUE TUVISTE:
+Subir zips de "solo cambios" (con pocos archivos) y arrastrar esa
+carpeta REEMPLAZA tu repo y borra el resto. Por eso desaparecían
+Scene.tsx, AudioPlayer.tsx, etc.
+
+LA SOLUCIÓN — RESET LIMPIO (hazlo UNA vez):
+
+1. GitHub → tu repo → Settings → abajo "Danger Zone"
+   → "Delete this repository" → confirma.
+
+2. Crea repo nuevo con el MISMO nombre (audiotix).
+   NO marques "Add README".
+
+3. Descomprime este zip. Te queda la carpeta "sonara".
+
+4. ENTRA dentro de "sonara" (doble click). Debes ver:
+   app/  components/  hooks/  lib/  shaders/  public/
+   + archivos sueltos (.gitignore, package.json, etc.)
+
+5. Selecciona TODO lo de adentro (Ctrl+A / Cmd+A).
+   ⚠️ NO subas la carpeta "sonara" en sí — sube su CONTENIDO.
+
+6. En el repo nuevo: "uploading an existing file"
+   → arrastra TODA la selección de una sola vez.
+   GitHub mantiene las subcarpetas automáticamente.
+
+7. "Commit changes".
+
+8. Vercel → New Project → importa el repo → Deploy.
+   (Framework: Next.js — debería autodetectarse)
+
+NUNCA subas:  .next/   node_modules/   .vercel/
+(el .gitignore ya los excluye)
+
+VERIFICA antes de deploy que en GitHub veas 37 archivos de código
+en esta estructura:
+  app/ (3)  components/ (Scene, AudioPlayer + postprocessing/ ui/ visuals/)
+  hooks/ (3)  lib/ (2)  shaders/ (10 .glsl)
+  + raíz: .gitignore package.json tsconfig.json next.config.mjs
+          tailwind.config.ts postcss.config.js global.d.ts
+╚════════════════════════════════════════════════════════════╝
